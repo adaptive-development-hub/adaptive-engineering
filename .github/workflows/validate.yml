@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  links-and-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required handbook paths exist
+        run: |
+          set -euo pipefail
+          for path in \
+            README.md \
+            LICENSE \
+            docs/engineering-principles.md \
+            docs/architecture-principles.md \
+            docs/cloud-native.md \
+            docs/ai-engineering.md \
+            docs/enterprise-integration.md \
+            patterns/README.md \
+            patterns/integration/README.md \
+            patterns/event-driven/README.md \
+            patterns/api/README.md \
+            patterns/data/README.md \
+            patterns/ai/README.md \
+            examples/README.md \
+            diagrams/README.md \
+            .github/CONTRIBUTING.md \
+            .github/SECURITY.md
+          do
+            test -e "$path" || { echo "Missing: $path"; exit 1; }
+          done
+          echo "Handbook structure OK."
